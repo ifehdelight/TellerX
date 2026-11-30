@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <title>Transfer · TellerX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-page">
+  <header class="topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">T</span><span>Teller<span class="brand-accent">X</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="dashboard.html">Overview</a><a href="depPage.html">Deposit</a><a href="withdraw.html">Withdraw</a><a class="active" href="transfer.html" aria-current="page">Transfer</a><a href="history.html">History</a></nav><button class="button button-quiet sign-out" type="button">Sign out</button></header>
+  <main class="content-shell narrow-shell"><a class="back-link" href="dashboard.html">← Back to overview</a><section class="form-card"><p class="eyebrow">SEND FUNDS</p><h1>Make a transfer</h1><p class="muted">Send simulated funds to the built-in demo recipient.</p><div class="recipient-card"><span class="recipient-avatar">TR</span><span><strong class="recipient-name">TellerX Demo Reserve</strong><small>Demo recipient · Account <span class="recipient-account">000123456789</span></small></span><span class="verified-mark" aria-label="Fixed demo recipient">✓</span></div><form class="transfer-form form-stack"><label for="transfer-amount">Amount</label><div class="amount-input"><span aria-hidden="true">$</span><input id="transfer-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div><p class="field-hint">The amount will be deducted from your simulated balance.</p><button class="button button-primary" type="submit">Review and send</button><p class="form-message" role="status" aria-live="polite"></p></form></section><p class="safety-note">Transfers are simulated and do not reach a real account.</p></main>
+  <script src="bank.js"></script><script src="dashboard.js"></script><script src="transfer.js"></script>
+</body>
+</html>

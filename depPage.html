@@ -1,46 +1,15 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Title</title>
+  <meta name="theme-color" content="#101c2c">
+  <title>Deposit · TellerX</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-  <div class="page">
-    <h3 class="deposit">Deposit</h3>
-    <form class="deposit-form" action="" method="get" accept-charset="utf-8">
-     
-      <div class="number">
-        <label for="Amount">Amount</label>
-        <input type="number" class="dep-amount" placeholder="Amount" required>
-      </div>
-      <br />
-      <div class="number">
-        <label for="Acc-type">Account type</label>
-        <select name="account-type" id="account-type" value="account">
-          <option value="savings">SAVINGS</option>
-          <option value="current">CURRENT</option>
-        </select>
-      </div>
-        <br />
-        <div class="number">
-          <label for="pin">Enter PIN</label>
-          <input type="password" class="inp-pin" placeholder="PIN" inputmode="numeric" maxlength="4" pattern="[0-9]*" required> 
-        </div>
-        <br>
-        <div class="number">
-          <label for="c-pin">Confirm PIN</label>
-          <input type="password" class="inp-pin retype" placeholder="Confirm PIN" inputmode="numeric" maxlength="4" pattern="[0-9]*" required>
-        </div>
-        <br>
-        <input type="submit" name="" id="" value="DEPOSIT">
-        </form>
-  </div>
-  
-  <script src="depPage.js"></script>
+<body class="app-page">
+  <header class="topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">T</span><span>Teller<span class="brand-accent">X</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="dashboard.html">Overview</a><a class="active" href="depPage.html" aria-current="page">Deposit</a><a href="withdraw.html">Withdraw</a><a href="transfer.html">Transfer</a><a href="history.html">History</a></nav><button class="button button-quiet sign-out" type="button">Sign out</button></header>
+  <main class="content-shell narrow-shell"><a class="back-link" href="dashboard.html">← Back to overview</a><section class="form-card"><p class="eyebrow">ADD FUNDS</p><h1>Make a deposit</h1><p class="muted">Add simulated funds to your TellerX balance.</p><form class="transaction-form form-stack"><label for="deposit-amount">Amount</label><div class="amount-input"><span aria-hidden="true">$</span><input id="deposit-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div><p class="field-hint">Enter an amount up to two decimal places.</p><button class="button button-primary" type="submit">Confirm deposit</button><p class="form-message" role="status" aria-live="polite"></p></form></section><p class="safety-note">This is a simulation. No real money is deposited.</p></main>
+  <script src="bank.js"></script><script src="dashboard.js"></script><script src="depPage.js"></script>
 </body>
-
 </html>

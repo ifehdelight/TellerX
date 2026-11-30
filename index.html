@@ -1,31 +1,33 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TellerX Login</title>
+  <meta name="theme-color" content="#101c2c">
+  <title>Sign in · TellerX</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-  <div class="container">
-    <div class="login-card">
-      <h1 class="app-name">TellerX ATM</h1>
-      <h2 class="login-info">Login</h2>
-      <input type="text" class="input-acc" placeholder="Account name" required>
-      <input type="password" class="input-pwd" placeholder="Password" required>
-      <input type="checkbox" class="show-password" style="transform: translate(-109px, 15px); padding-top: 15px;">
-      <label for="show" style="transform: translate(27px, -10px);">Show Password</label>
-      <button class="login-btn"type="submit">Login</button>
-      <div class="login-status">
-        <span class="spinner"></span>
-        <span>Logging in...</span>
-      </div>
-      </div>
-    </div>
-  </div>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="brand brand-large" href="index.html" aria-label="TellerX home"><span class="brand-mark">T</span><span>Teller<span class="brand-accent">X</span></span></a>
+    <section class="auth-card" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR MONEY, SIMPLIFIED</p>
+      <h1 id="page-title">Welcome back</h1>
+      <p class="muted">Sign in to your TellerX demo account.</p>
+      <div class="notice" role="note"><strong>Demo only</strong><br>Use any name and password. This simulator does not verify identities or store passwords.</div>
+      <form class="login-form form-stack">
+        <label for="account-name">Account name</label>
+        <input id="account-name" class="input-acc" name="account" autocomplete="username" placeholder="e.g. Alex Morgan" required maxlength="40">
+        <label for="account-password">Password</label>
+        <input id="account-password" class="input-pwd" name="password" type="password" autocomplete="current-password" placeholder="Enter any password" required>
+        <label class="checkbox-row"><input type="checkbox" class="show-password" aria-controls="account-password"> Show password</label>
+        <button class="button button-primary login-btn" type="submit">Continue to dashboard <span aria-hidden="true">→</span></button>
+        <p class="form-message login-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <p class="auth-footnote">A local browser-based ATM simulator. Never enter real credentials.</p>
+  </main>
+  <script src="bank.js"></script>
   <script src="script.js"></script>
 </body>
-
 </html>
