@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <title>History · TellerX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-page">
+  <header class="topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">T</span><span>Teller<span class="brand-accent">X</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="dashboard.html">Overview</a><a href="depPage.html">Deposit</a><a href="withdraw.html">Withdraw</a><a href="transfer.html">Transfer</a><a class="active" href="history.html" aria-current="page">History</a></nav><button class="button button-quiet sign-out" type="button">Sign out</button></header>
+  <main class="content-shell"><section class="welcome-row"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h1>Transaction history</h1><p class="muted">Your latest 200 simulated transactions.</p></div><a class="button button-primary" href="transfer.html">New transfer</a></section><section class="history-card"><ul class="transaction-list full-history" aria-label="All transactions"></ul></section><p class="safety-note">History is stored locally in this browser and is not a bank statement.</p></main>
+  <script src="bank.js"></script><script src="dashboard.js"></script><script src="history.js"></script>
+</body>
+</html>

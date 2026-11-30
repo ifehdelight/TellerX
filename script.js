@@ -1,37 +1,30 @@
-const loginStatus = document.querySelector('.login-status')
-const loginBtn = document.querySelector('.login-btn')
+(() => {
+  const form = document.querySelector('.login-form');
+  const password = document.querySelector('.input-pwd');
+  const toggle = document.querySelector('.show-password');
+  const message = document.querySelector('.login-message');
 
-loginBtn.addEventListener('click', (e) => {
-  e.preventDefault()
-  
-  const acc = document.querySelector('.input-acc')
-  const trimmedAcc = acc.value.trim()
-  const pwd = document.querySelector('.input-pwd');
-  const trimmedPwd = pwd.value.trim()
-  
-  const storedAcc = localStorage.setItem('userName', acc.value)
-  
-  if (!trimmedAcc || !trimmedPwd) {
-    alert('Enter account number and password')
-        return;
-  }
-      
-      loginBtn.disabled = true
-      loginStatus.style.display = 'flex'
-      console.log(acc.value)
-      setTimeout(() => {
-        window.location.href = 'dashboard.html'
-      }, 2500)
-    })
-    
-    const pwdBtn = document.querySelector('.input-pwd');
-    const pinBtn = document.querySelector('.show-password');
-    
-    pinBtn.addEventListener('click', () => {
-      if (pinBtn.checked) {
-        pwdBtn.type = 'text';
-      } else {
-        pwdBtn.type = 'password'
-      }
-    })
-   
+  if (TellerX.getSession()) window.location.replace('dashboard.html');
+
+  toggle?.addEventListener('change', () => {
+    password.type = toggle.checked ? 'text' : 'password';
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.querySelector('.input-acc').value.trim();
+    if (!name || !password.value.trim()) {
+      message.textContent = 'Enter an account name and password to continue.';
+      return;
+    }
+
+    try {
+      TellerX.signIn(name);
+      form.querySelector('button').disabled = true;
+      message.textContent = 'Signing in…';
+      window.location.assign('dashboard.html');
+    } catch (error) {
+      message.textContent = error.message || 'Unable to start the demo session.';
+    }
+  });
+})();
